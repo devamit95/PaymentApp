@@ -15,6 +15,6 @@ export class PaymentDetailsComponent implements OnInit {
 
   ngOnInit(): void {
     // Call the refreshList method when the component initializes
-    // this.service.refreshList();
+    this.service.refreshList();
   }
 }

@@ -1,8 +1,7 @@
 import { Injectable } from '@angular/core';
-import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
 import { environment } from '../../environments/environment';
 import { PaymentDetail } from './payment-detail.model';
-import { Observable } from 'rxjs/internal/Observable';
 
 @Injectable({
   providedIn: 'root'
@@ -26,10 +25,7 @@ export class PaymentDetailService {
     })
   }
 
-  // Method to post payment detail
-  postPaymentDetail(): Observable<PaymentDetail> {
-    return this.http.post<PaymentDetail>(this.url, this.formData);
+  postPaymentDetail() {
+    return this.http.post(this.url, this.formData)
   }
-
-
 }

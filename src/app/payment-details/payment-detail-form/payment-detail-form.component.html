@@ -1,46 +1,41 @@
-<form class="p-3 border rounded-3" #form="ngForm" (ngSubmit)="onSubmit(form, $event)">
+<form class="p-3 border rounded-3" #form="ngForm" (ngSubmit)="onSubmit(form)">
   <input type="hidden" name="paymentDetailId"
-    [(ngModel)]="service.formData.paymentDetailId" />
+  [(ngModel)]="service.formData.paymentDetailId" />
 
   <div class="mb-3">
     <label>Card Owner Name</label>
     <input class="form-control form-control-lg mt-2"
-      placeholder="Name on Card"
-      #cardOwnerName="ngModel"
-      name="cardOwnerName"
-      [(ngModel)]="service.formData.cardOwnerName"
-      required />
+    placeholder="Name on Card"
+    #cardOwnerName="ngModel" name="cardOwnerName"
+    [(ngModel)]="service.formData.cardOwnerName"
+    required />
   </div>
 
   <div class="mb-3">
     <label>Card Number</label>
     <input class="form-control form-control-lg mt-2"
-      placeholder="xxxx-xxxx-xxxx-xxxx"
-      #cardNumber="ngModel"
-      name="cardNumber"
-      [(ngModel)]="service.formData.cardNumber"
-      required />
+    placeholder="xxxx-xxxx-xxxx-xxxx"
+    #cardNumber="ngModel" name="cardNumber"
+    [(ngModel)]="service.formData.cardNumber"
+    required />
   </div>
 
   <div class="row">
     <div class="mb-3 col-6">
       <label>Security Code</label>
       <input class="form-control form-control-lg mt-2"
-        placeholder="CVV"
-        type="password"
-        #securityCode="ngModel"
-        name="securityCode"
-        [(ngModel)]="service.formData.securityCode"
-        required />
+      placeholder="CVV" type="password"
+      #securityCode="ngModel" name="securityCode"
+      [(ngModel)]="service.formData.securityCode"
+      required />
     </div>
     <div class="mb-3 col-6">
       <label>Expires On</label>
       <input class="form-control form-control-lg mt-2"
-        placeholder="MM/YY"
-        #expirationDate="ngModel"
-        name="expirationDate"
-        [(ngModel)]="service.formData.expirationDate"
-        required />
+      placeholder="MM/YY"
+      #expirationDate="ngModel" name="expirationDate"
+      [(ngModel)]="service.formData.expirationDate"
+      required />
     </div>
   </div>
 
