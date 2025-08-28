@@ -21,3 +21,8 @@ form {
   }
 }
 
+form.submitted input.ng-invalid {
+  border: red 1px solid;
+  box-shadow: 0 0 8px #ffa4a4;
+}
+

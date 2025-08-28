@@ -11,15 +11,18 @@ export class PaymentDetailService {
   url: string = environment.apiBaseUrl + "/PaymentDetail";
   list: PaymentDetail[] = [];
   formData: PaymentDetail = new PaymentDetail();
+  formSubmitted: boolean = false;
 
   constructor(private http: HttpClient) {}
 
   // Method to fetch and refresh the list of payment details
   refreshList() {
-    this.http.get(this.url)
+    this.http.get<{data: PaymentDetail[]}>(this.url)
     .subscribe({
       next: result => {
-        this.list = result as PaymentDetail[];
+        console.log(result);
+
+        this.list = result.data;
       },
       error: err => { console.log(err) }
     })
@@ -27,5 +30,13 @@ export class PaymentDetailService {
 
   postPaymentDetail() {
     return this.http.post(this.url, this.formData)
+  }
+
+  putPaymentDetail() {
+    return this.http.put(this.url + '/' + this.formData.paymentDetailId, this.formData)
+  }
+
+  deletePaymentDetail(id: number) {
+    return this.http.delete(this.url + '/' + id)
   }
 }
